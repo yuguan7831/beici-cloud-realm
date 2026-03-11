@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贝瓷云境 | 无棣贝瓷数字营销平台 - 三创赛演示版</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        // Tailwind 自定义主题配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'beici-white': '#F8F9FA',
+                        'beici-blue': '#004B87',
+                        'beici-gold': '#D4AF37',
+                        'beici-dark': '#1A1A1A',
+                    },
+                    fontFamily: {
+                        'serif': ['"Noto Serif SC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-beici-white font-sans text-beici-dark">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- 导航栏组件 ---
+        const Navbar = () => (
+            <nav className="fixed w-full z-50 glass-nav border-b border-gray-100 px-6 md:px-12 py-4 flex justify-between items-center">
+                <div className="text-2xl font-serif font-bold tracking-tighter text-beici-blue">贝瓷云境</div>
+                <div className="hidden md:flex space-x-10 text-sm uppercase tracking-widest font-medium">
+                    <a href="#hero" className="hover:text-beici-gold transition">探源</a>
+                    <a href="#products" className="hover:text-beici-gold transition">选瓷</a>
+                    <a href="#story" className="hover:text-beici-gold transition">叙事</a>
+                    <a href="#tech" className="hover:text-beici-gold transition">数智</a>
+                </div>
+                <button className="bg-beici-dark text-white px-6 py-2 rounded-full text-sm hover:bg-beici-blue transition">会员</button>
+            </nav>
+        );
+
+        // --- 首屏组件 ---
+        const Hero = () => (
+            <section id="hero" className="relative h-screen flex items-center justify-center overflow-hidden bg-beici-dark">
+                <div className="absolute inset-0 z-0 opacity-50">
+                    <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80" className="w-full h-full object-cover" />
+                </div>
+                <div className="relative z-10 text-center px-4">
+                    <h2 className="text-beici-gold tracking-[0.6em] mb-4 text-sm md:text-xl font-bold">非物质文化遗产 · 无棣贝瓷</h2>
+                    <h1 className="text-5xl md:text-8xl text-white font-serif mb-8 tracking-tight">数智窑火 · 瓷韵新生</h1>
+                    <div className="flex flex-col md:flex-row gap-6 justify-center">
+                        <button className="px-10 py-4 bg-beici-gold text-white rounded-full font-bold shadow-lg hover:scale-105 transition">探索云端展厅</button>
+                        <button className="px-10 py-4 border border-white text-white rounded-full font-bold hover:bg-white hover:text-beici-dark transition">AR 试摆体验</button>
+                    </div>
+                </div>
+            </section>
+        );
+
+// --- 产品三级战略组件 ---
+        const ProductShowcase = () => {
+            const products = [
+                { 
+                    id: 1, 
+                    tag: "雅韵日用", 
+                    name: "抑菌贝瓷餐具套装", 
+                    price: "¥299", 
+                    desc: "天然贝壳粉含量40%+，为健康护航。", 
+                    // 稳定链接：极简白色陶瓷
+                    img:  "https://images.unsplash.com/photo-1610701596061-2ecf227e85b2?q=80&w=600" },
+                { 
+                    id: 2, 
+                    tag: "海韵尊享", 
+                    name: "‘渤海明珠’商务礼瓷", 
+                    price: "¥1288", 
+                    desc: "大师亲制，顶级商务馈赠首选。", 
+                    // 稳定链接：高端装饰瓷器
+                    img:"https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=600" 
+                },
+                { 
+                    
+                    id: 3, 
+                    tag: "DIY定制", 
+                    name: "AIGC 设计师套装", 
+                    price: "¥159", 
+                    desc: "AI赋能设计，传承非遗工艺。", 
+                    // 稳定链接：正在制作陶瓷的手部特写
+                    img: "https://images.unsplash.com/photo-1520408222757-6f9f95d87d5d?auto=format&fit=crop&q=80&w=600" 
+                },
+            ];
+            
+            // ... 其余渲染代码保持不变
+            return (
+                <section id="products" className="py-24 bg-white container mx-auto px-6">
+                    <div className="text-center mb-16">
+                        <h2 className="text-4xl font-serif mb-4">瓷中精品 · 雅俗共赏</h2>
+                        <div className="h-1 w-20 bg-beici-gold mx-auto"></div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+                        {products.map(p => (
+                            <div key={p.id} className="group cursor-pointer">
+                                <div className="relative overflow-hidden aspect-[4/5] bg-gray-100 mb-6 rounded-sm">
+                                    <img src={p.img} className="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+                                    <span className="absolute top-4 left-4 bg-white px-3 py-1 text-xs font-bold tracking-widest">{p.tag}</span>
+                                </div>
+                                <h3 className="text-xl font-serif mb-2">{p.name}</h3>
+                                <p className="text-gray-400 text-sm mb-4">{p.desc}</p>
+                                <div className="flex justify-between items-center border-t pt-4">
+                                    <span className="text-beici-blue font-bold text-lg">{p.price}</span>
+                                    <button className="text-xs font-bold border-b border-beici-dark pb-1 group-hover:text-beici-gold group-hover:border-beici-gold transition">立即选购</button>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            );
+        };
+
+        // --- 数字化叙事组件 ---
+        const Story = () => (
+            <section id="story" className="py-24 bg-beici-dark text-white overflow-hidden">
+                <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    <div className="space-y-8">
+                        <h2 className="text-4xl font-serif leading-tight text-beici-gold">
+                            128道工艺的数字化重生
+                        </h2>
+                        <p className="text-gray-400 leading-relaxed text-lg">
+                            从贝壳的甄选到1300度窑火的淬炼，每一件无棣贝瓷都经过了时间的洗礼。我们通过区块链技术为每件作品建立“数字指纹”，记录其诞生的每一个瞬间。
+                        </p>
+                        <div className="grid grid-cols-2 gap-8 pt-6">
+                            <div className="border-l border-beici-gold pl-4">
+                                <h4 className="text-xl font-bold">薄如纸</h4>
+                                <p className="text-xs text-gray-500 mt-2">极致轻盈，光感通透</p>
+                            </div>
+                            <div className="border-l border-beici-gold pl-4">
+                                <h4 className="text-xl font-bold">白如玉</h4>
+                                <p className="text-xs text-gray-500 mt-2">天然色泽，温润儒雅</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="relative">
+                        <img src="https://images.unsplash.com/photo-1525909002-1b05f0c869d8?q=80&w=800" className="rounded-full border-8 border-beici-gold/20 p-4" />
+                        <div className="absolute -bottom-10 -left-10 bg-beici-gold text-beici-dark p-8 rounded-full font-serif font-bold text-center">
+                            非遗<br/>传承
+                        </div>
+                    </div>
+                </div>
+            </section>
+        );
+
+        // --- MarTech 技术架构组件 ---
+        const Tech = () => (
+            <section id="tech" className="py-24 bg-beici-white">
+                <div className="container mx-auto px-6 text-center">
+                    <h2 className="text-3xl font-serif mb-16">数智赋能 · 营销矩阵</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        {[
+                            { t: "区块链溯源", d: "一物一码透明追踪" },
+                            { t: "AIGC设计", d: "AI辅助传统纹样创新" },
+                            { t: "私域SCRM", d: "全生命周期用户运营" },
+                            { t: "AR云展厅", d: "沉浸式虚实结合体验" }
+                        ].map((item, i) => (
+                            <div key={i} className="bg-white p-10 rounded-2xl shadow-sm hover:shadow-xl transition group">
+                                <div className="w-12 h-12 bg-beici-blue/10 text-beici-blue rounded-lg flex items-center justify-center mx-auto mb-6 group-hover:bg-beici-blue group-hover:text-white transition">
+                                    <i data-lucide="cpu" className="w-6 h-6"></i>
+                                </div>
+                                <h3 className="font-bold text-xl mb-2">{item.t}</h3>
+                                <p className="text-gray-500 text-sm">{item.d}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        );
+
+        // --- 会员体系组件 ---
+        const Community = () => (
+            <section className="py-24 container mx-auto px-6">
+                <div className="bg-beici-blue text-white rounded-[3rem] p-12 md:p-20 flex flex-col md:flex-row items-center justify-between shadow-2xl overflow-hidden relative">
+                    <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
+                    <div className="relative z-10 text-left md:w-2/3">
+                        <h3 className="text-4xl font-serif mb-6 italic">加入“瓷友会”</h3>
+                        <p className="text-blue-100 text-lg mb-8 leading-relaxed">
+                            不仅是一次消费，更是一场关于中华美学的修行。成为数字会员，获取非遗研学名额与独家定制权。
+                        </p>
+                        <div className="flex gap-4">
+                            <button className="px-8 py-3 bg-beici-gold text-white rounded-full font-bold">开启传承之旅</button>
+                        </div>
+                    </div>
+                    <div className="mt-12 md:mt-0 flex gap-4 relative z-10">
+                        <div className="bg-white/10 p-6 rounded-2xl backdrop-blur-md text-center w-32 border border-white/20">
+                            <div className="text-3xl font-serif mb-2">99k+</div>
+                            <div className="text-[10px] uppercase tracking-widest opacity-60">瓷友共建</div>
+                        </div>
+                        <div className="bg-white/10 p-6 rounded-2xl backdrop-blur-md text-center w-32 border border-white/20">
+                            <div className="text-3xl font-serif mb-2">100%</div>
+                            <div className="text-[10px] uppercase tracking-widest opacity-60">绿色溯源</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        );
+
+        // --- 主页面装配 ---
+        const App = () => {
+            useEffect(() => {
+                // 初始化图标
+                lucide.createIcons();
+            }, []);
+
+            return (
+                <div className="min-h-screen">
+                    <Navbar />
+                    <Hero />
+                    <ProductShowcase />
+                    <Story />
+                    <Tech />
+                    <Community />
+                    <footer className="bg-beici-dark text-white py-16 border-t border-white/10">
+                        <div className="container mx-auto px-6 text-center">
+                            <div className="text-2xl font-serif font-bold text-beici-gold mb-4">贝瓷云境</div>
+                            <p className="text-gray-500 text-sm mb-8">大学生电子商务“三创赛”参赛作品演示 · 无棣贝瓷品牌重塑项目</p>
+                            <div className="text-[10px] text-gray-700 uppercase tracking-widest">
+                                Technology: React + Tailwind + MarTech Logic
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
